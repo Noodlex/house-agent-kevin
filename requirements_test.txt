@@ -1,2 +1,4 @@
-pytest>=8.0
-astral>=2.2
+pytest>=9.2
+# Même version que celle épinglée par Home Assistant (astral==2.2 en 2026.12) :
+# l'API de la 3.x diffère, tester contre elle ne prouverait rien.
+astral==2.2
