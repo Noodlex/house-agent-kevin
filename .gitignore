@@ -25,3 +25,6 @@ config/
 
 __pycache__/
 *.pyc
+
+# Local code index (graft)
+graft/
