@@ -14,6 +14,7 @@ from homeassistant.helpers.storage import Store
 import homeassistant.util.dt as dt_util
 
 from .const import (
+    ACTION_OFF,
     ACTION_ON,
     ACTION_ONESHOT,
     ACTION_SAFETY_OFF,

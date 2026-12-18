@@ -16,6 +16,11 @@
     },
     "abort": {
       "already_configured": "House Agent Kevin est déjà configuré."
+    },
+    "error": {
+      "invalid_date": "Cette date n'est pas valide.",
+      "end_before_start": "Le séjour se termine avant de commencer.",
+      "sejour_too_long": "Le séjour dure plus d'un an : vérifiez l'année de la date de fin."
     }
   },
   "options": {
@@ -33,6 +38,11 @@
           "show_panel": "Afficher House Agent Kevin dans la barre latérale"
         }
       }
+    },
+    "error": {
+      "invalid_date": "Cette date n'est pas valide.",
+      "end_before_start": "Le séjour se termine avant de commencer.",
+      "sejour_too_long": "Le séjour dure plus d'un an : vérifiez l'année de la date de fin."
     }
   }
 }

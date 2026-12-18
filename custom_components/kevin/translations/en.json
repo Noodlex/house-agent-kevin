@@ -16,6 +16,11 @@
     },
     "abort": {
       "already_configured": "House Agent Kevin is already set up."
+    },
+    "error": {
+      "invalid_date": "This date is not valid.",
+      "end_before_start": "The holiday ends before it starts.",
+      "sejour_too_long": "The holiday lasts more than a year: check the year of the end date."
     }
   },
   "options": {
@@ -33,6 +38,11 @@
           "show_panel": "Show House Agent Kevin in the sidebar"
         }
       }
+    },
+    "error": {
+      "invalid_date": "This date is not valid.",
+      "end_before_start": "The holiday ends before it starts.",
+      "sejour_too_long": "The holiday lasts more than a year: check the year of the end date."
     }
   }
 }

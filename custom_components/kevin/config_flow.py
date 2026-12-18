@@ -21,7 +21,7 @@ import homeassistant.util.dt as dt_util
 
 from .const import DOMAIN, MODE_GLOBAL, MODE_POOL, MODE_ROTATION, MODE_WEEKDAY
 from .defaults import build_config
-from .preset import apply_options, first_jitter, load_preset
+from .preset import apply_options, first_jitter, load_preset, sejour_error
 
 _MODE_SELECTOR = selector(
     {"select": {"options": [MODE_GLOBAL, MODE_POOL, MODE_WEEKDAY, MODE_ROTATION], "mode": "dropdown"}}
@@ -37,7 +37,10 @@ class KevinConfigFlow(ConfigFlow, domain=DOMAIN):
         await self.async_set_unique_id(DOMAIN)
         self._abort_if_unique_id_configured()
 
-        if user_input is not None:
+        errors: dict[str, str] = {}
+        if user_input is not None and (err := sejour_error(user_input["start_date"], user_input["end_date"])):
+            errors["end_date"] = err
+        elif user_input is not None:
             # No entities asked here on purpose: they are added from the card,
             # in context, once you can see the evening. Asking twice, in two
             # places, is what made the setup confusing.
@@ -66,7 +69,9 @@ class KevinConfigFlow(ConfigFlow, domain=DOMAIN):
                 vol.Required("safety_off", default="01:00:00"): selector({"time": {}}),
             }
         )
-        return self.async_show_form(step_id="user", data_schema=schema)
+        if user_input is not None:
+            schema = self.add_suggested_values_to_schema(schema, user_input)
+        return self.async_show_form(step_id="user", data_schema=schema, errors=errors)
 
     @staticmethod
     @callback
@@ -98,7 +103,10 @@ class KevinOptionsFlow(OptionsFlow):
     async def async_step_init(self, user_input: dict | None = None) -> FlowResult:
         current = await self._current()
 
-        if user_input is not None:
+        errors: dict[str, str] = {}
+        if user_input is not None and (err := sejour_error(user_input["start_date"], user_input["end_date"])):
+            errors["end_date"] = err
+        elif user_input is not None:
             # Only settings are applied here. The mix itself is NEVER rebuilt:
             # doing so used to wipe everything arranged in the card (clip
             # positions, per-clip swing, sun/fixed edges, one-shots) as soon as
@@ -131,4 +139,6 @@ class KevinOptionsFlow(OptionsFlow):
                 ),
             }
         )
-        return self.async_show_form(step_id="init", data_schema=schema)
+        if user_input is not None:
+            schema = self.add_suggested_values_to_schema(schema, user_input)
+        return self.async_show_form(step_id="init", data_schema=schema, errors=errors)
