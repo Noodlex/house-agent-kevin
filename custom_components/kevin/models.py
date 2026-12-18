@@ -11,6 +11,7 @@ from dataclasses import dataclass, field
 from datetime import date, datetime, time
 
 from .const import (
+    MAX_SEJOUR_SPAN_DAYS,
     ACTION_SAFETY_OFF,
     ANCHOR_FIXED,
     ANCHOR_SUN,
@@ -364,7 +365,7 @@ class KevinConfig:
         span = (self.sejour.end_date - self.sejour.start_date).days
         if span < 0:
             raise ValueError("la fin du séjour précède son début")
-        if span > 366:
+        if span > MAX_SEJOUR_SPAN_DAYS:
             # `Sejour.dates()` déroule un jour par jour et le plan est persisté
             # en entier : une faute de frappe sur l'année produirait un store
             # énorme pour un séjour qui n'en est plus un.

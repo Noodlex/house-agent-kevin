@@ -48,3 +48,8 @@ DEFAULT_SAFETY_OFF = "01:00"
 SERVICE_START = "start"
 SERVICE_STOP = "stop"
 SERVICE_REGENERATE = "regenerate_schedule"
+
+# Longueur maximale d'un séjour, en jours après le premier (366 = un an pile).
+# Le plan est généré et persisté jour par jour : au-delà, c'est une faute de
+# frappe, et elle coûterait de la mémoire et du stockage au Raspberry Pi.
+MAX_SEJOUR_SPAN_DAYS = 366

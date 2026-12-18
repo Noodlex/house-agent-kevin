@@ -5,6 +5,9 @@ from __future__ import annotations
 import copy
 import json
 import os
+from datetime import date
+
+from .const import MAX_SEJOUR_SPAN_DAYS
 
 _PRESET_PATH = os.path.join(os.path.dirname(__file__), "presets", "reference.json")
 
@@ -43,3 +46,23 @@ def first_jitter(config: dict) -> int:
     for mix in config.get("mixes", {}).values():
         return int(mix.get("jitter_default", 20))
     return 20
+
+
+def sejour_error(start_date: str | date, end_date: str | date) -> str | None:
+    """Error key for the flow forms, or None if the holiday window is usable.
+
+    Same bound as `KevinConfig.validate()`, which only guards card edits: the
+    setup and options forms must not let a typo on the year through either, as
+    the whole plan is generated and persisted day by day.
+    """
+    try:
+        start = date.fromisoformat(str(start_date))
+        end = date.fromisoformat(str(end_date))
+    except ValueError:
+        return "invalid_date"
+    span = (end - start).days
+    if span < 0:
+        return "end_before_start"
+    if span > MAX_SEJOUR_SPAN_DAYS:
+        return "sejour_too_long"
+    return None
